@@ -18,17 +18,13 @@
 package reuseport
 
 import (
-	"context"
-	"fmt"
 	"net"
 	"time"
 )
 
 // Available returns whether or not SO_REUSEPORT or equivalent behaviour is
 // available in the OS.
-func Available() bool {
-	return true
-}
+func Available() bool { _ = "STUB: not implemented"; return false }
 
 var listenConfig = net.ListenConfig{
 	Control: Control,
@@ -38,35 +34,30 @@ var listenConfig = net.ListenConfig{
 // Returns a net.Listener created from a file discriptor for a socket
 // with SO_REUSEPORT and SO_REUSEADDR option set.
 func Listen(network, address string) (net.Listener, error) {
-	return listenConfig.Listen(context.Background(), network, address)
+	_ = "STUB: not implemented"
+	return *new(net.Listener), nil
 }
 
 // ListenPacket listens at the given network and address. see net.ListenPacket
 // Returns a net.Listener created from a file discriptor for a socket
 // with SO_REUSEPORT and SO_REUSEADDR option set.
 func ListenPacket(network, address string) (net.PacketConn, error) {
-	return listenConfig.ListenPacket(context.Background(), network, address)
+	_ = "STUB: not implemented"
+	return *new(net.PacketConn), nil
 }
 
 // Dial dials the given network and address. see net.Dial
 // Returns a net.Conn created from a file descriptor for a socket
 // with SO_REUSEPORT and SO_REUSEADDR option set.
 func Dial(network, laddr, raddr string) (net.Conn, error) {
-	return DialTimeout(network, laddr, raddr, time.Duration(0))
+	_ = "STUB: not implemented"
+	return *new(net.Conn), nil
 }
 
 // Dial dials the given network and address, with the given timeout. see
 // net.DialTimeout Returns a net.Conn created from a file descriptor for
 // a socket with SO_REUSEPORT and SO_REUSEADDR option set.
 func DialTimeout(network, laddr, raddr string, timeout time.Duration) (net.Conn, error) {
-	nla, err := ResolveAddr(network, laddr)
-	if err != nil {
-		return nil, fmt.Errorf("failed to resolve local addr: %w", err)
-	}
-	d := net.Dialer{
-		Control:   Control,
-		LocalAddr: nla,
-		Timeout:   timeout,
-	}
-	return d.Dial(network, raddr)
+	_ = "STUB: not implemented"
+	return *new(net.Conn), nil
 }

@@ -7,5 +7,6 @@ import (
 )
 
 func Control(network, address string, c syscall.RawConn) error {
+	_ = "STUB: not implemented"
 	return nil
 }
